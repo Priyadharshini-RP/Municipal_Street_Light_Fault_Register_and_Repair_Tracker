@@ -1,0 +1,124 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+body{
+    background:#f4f6f9;
+    padding:20px;
+}
+h1{
+    background:#1a237e;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-bottom:20px;
+
+}
+.top{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+
+}
+.top input{
+    padding:10px;
+    width:220px;
+    border:1px solid gray;
+
+}
+.top select{
+    padding:10px;
+    width:150px;
+    border:1px solid gray;
+}
+.top button{
+    padding:10px 20px;
+    background:#1a237e;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+.top button:hover{
+    background:blue;
+}
+h2{
+    color:#1a237e;
+    margin-top:20px;
+    margin-bottom:20px;
+}
+.form{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
+    margin-bottom:20px;
+}
+.form input{
+    padding:10px;
+    border:1px solid gray;
+
+}
+.form select{
+    padding:10px;
+    border:1px solid gray;
+}
+.form button{
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+.form button:hover{
+    background:darkgreen;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:20px;
+}
+th{
+    background:#1a237e;
+    color:white;
+    padding:12px;
+    border:1px solid gray;
+}
+td{
+    padding:10px;
+    text-align:center;
+    border:1px solid gray;
+}
+td button{
+    padding:6px 12px;
+    background:#1a237e;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+td button:hover{
+    background:blue;
+}
+#count{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+    color:#1a237e;
+}
+hr{
+    margin-top:20px;
+    margin-bottom:20px;
+}
+@media(max-width:768px){
+    .top{
+        flex-direction:column;
+    }
+    .form{
+        grid-template-columns:1fr;
+    }
+    table{
+        font-size:14px;
+    }
+}

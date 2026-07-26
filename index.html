@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Street Light Fault Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Street Light Fault Management System</h1>
+    <div class="top">
+        <input type="text" id="search" placeholder="Search Street">
+        <button onclick="searchData()">Search</button>
+        <select id="filter" onchange="filterData()">
+            <option value="All">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Fixed">Fixed</option>
+        </select>
+    </div>
+    <hr>
+    <h2>Add / Update Fault</h2>
+    <input type="hidden" id="id">
+    <div class="form">
+        <input type="text" id="pole" placeholder="Pole ID">
+        <input type="text" id="ward" placeholder="Ward">
+        <input type="text" id="street" placeholder="Street">
+        <input type="text" id="fault" placeholder="Fault Type">
+        <select id="status">
+            <option value="Pending">Pending</option>
+            <option value="Fixed">Fixed</option>
+        </select>
+        <button onclick="addData()">Add Record</button>
+        <button onclick="updateData()">Update Record</button>
+        <button onclick="clearForm()">Clear</button>
+    </div>
+    <hr>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Pole ID</th>
+                <th>Ward</th>
+                <th>Street</th>
+                <th>Fault</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+    <br>
+    <h3 id="count"></h3>
+    <script src="script.js"></script>
+</body>
+</html>
