@@ -2,8 +2,7 @@
 #  Street Light Fault Management System
 
  **Project Demo Video:**
-**Google Drive Link:** https://drive.google.com/file/d/1tttvJ8T7fTGwce7wnF9e5Xg6tePpPxIo/view?usp=sharing
-
+**Google Drive Link:** https://drive.google.com/file/d/1ZCeN4F6rC-6Bf2p5xVblIaNIQhrZE0ZG/view?usp=sharing
 ---
 
 # Problem Statement
