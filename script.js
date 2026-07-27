@@ -25,7 +25,8 @@ function showData(list){
         "<td><button onclick='editData("+i+")'>Edit</button></td>" +
         "</tr>";
     }
-    document.getElementById("count").innerHTML = "Total Records : " + list.length;
+    document.getElementById("count").innerHTML =
+    "Total Records : " + list.length;
 }
 function searchData(){
     let text = document.getElementById("search").value.toLowerCase();
@@ -36,7 +37,6 @@ function searchData(){
         }
     }
     showData(result);
-
 }
 function filterData(){
     let value = document.getElementById("filter").value;
@@ -58,7 +58,7 @@ function addData(){
     let street = document.getElementById("street").value;
     let fault = document.getElementById("fault").value;
     let status = document.getElementById("status").value;
-    if(pole=="" || ward=="" || street=="" || fault==""){
+    if(ward=="" || street=="" || fault==""){
         alert("Please fill all fields");
         return;
     }
@@ -66,7 +66,6 @@ function addData(){
         method:"POST",
         headers:{
             "Content-Type":"application/json"
-
         },
         body:JSON.stringify({
             pole:pole,
@@ -77,13 +76,15 @@ function addData(){
         })
     })
     .then(function(response){
-        return response.json();
-    })
-    .then(function(result){
-        alert(result.message);
-        loadData();
-        clearForm();
+        return response.json().then(function(result){
+            alert(result.message);
+            if(response.ok){
+                loadData();
+                clearForm();
+            }
+        });
     });
+
 }
 function editData(index){
     document.getElementById("id").value = data[index].id;
@@ -100,10 +101,6 @@ function updateData(){
     let street = document.getElementById("street").value;
     let fault = document.getElementById("fault").value;
     let status = document.getElementById("status").value;
-    if(id==""){
-        alert("Select a record to update");
-        return;
-    }
     fetch("/update",{
         method:"POST",
         headers:{
@@ -134,4 +131,5 @@ function clearForm(){
     document.getElementById("street").value = "";
     document.getElementById("fault").value = "";
     document.getElementById("status").value = "Pending";
+
 }
