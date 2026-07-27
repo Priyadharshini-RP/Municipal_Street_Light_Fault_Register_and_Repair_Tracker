@@ -6,7 +6,7 @@ cursor = conn.cursor()
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS faults(
 id INTEGER PRIMARY KEY AUTOINCREMENT,
-pole TEXT,
+pole TEXT UNIQUE,
 ward TEXT,
 street TEXT,
 fault TEXT,
@@ -63,26 +63,33 @@ def get_data():
     for row in rows:
         result.append(dict(row))
     return jsonify(result)
-@app.route("/add",methods=["POST"])
+@app.route("/add", methods=["POST"])
 def add():
     data = request.get_json()
-    if data["pole"]=="" or data["street"]=="":
-        return jsonify({"message":"Fill Required Fields"})
-    conn = sqlite3.connect("data.db")
-    conn.execute(
-    "INSERT INTO faults(pole,ward,street,fault,status) VALUES(?,?,?,?,?)",
-    (
-    data["pole"],
-    data["ward"],
-    data["street"],
-    data["fault"],
-    data["status"]
-    )
-    )
-    conn.commit()
-    conn.close()
-    return jsonify({"message":"Record Added"})
-@app.route("/update",methods=["POST"])
+    if data["pole"] == "":
+        return jsonify({"message":"Pole ID is required"}),400
+    if len(data["pole"]) < 4:
+        return jsonify({"message":"Enter a valid Pole ID"}),400
+    if data["street"] == "":
+        return jsonify({"message":"Street is required"}),400
+    try:
+        conn = sqlite3.connect("data.db")
+        conn.execute(
+        "INSERT INTO faults(pole,ward,street,fault,status) VALUES(?,?,?,?,?)",
+        (
+        data["pole"],
+        data["ward"],
+        data["street"],
+        data["fault"],
+        data["status"]
+        )
+        )
+        conn.commit()
+        conn.close()
+        return jsonify({"message":"Record Added"})
+    except sqlite3.IntegrityError:
+        return jsonify({"message":"Pole ID already exists"}),400
+@app.route("/update", methods=["POST"])
 def update():
     data = request.get_json()
     conn = sqlite3.connect("data.db")
@@ -108,5 +115,5 @@ def update():
     conn.commit()
     conn.close()
     return jsonify({"message":"Record Updated"})
-if __name__=="__main__":
+if __name__ == "__main__":
     app.run(debug=True)
